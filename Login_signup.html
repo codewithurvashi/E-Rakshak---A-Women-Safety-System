@@ -1,0 +1,239 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>E-Rakshak</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at 50% -20%, #1e3a8a, #000814 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+
+.floater {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  opacity: 0.25;
+  animation: floatUp 12s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+  20% { opacity: 0.3; }
+  100% { transform: translateY(-20vh) scale(1.4); opacity: 0; }
+}
+
+
+.authCard {
+  width: 400px;
+  padding: 28px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(0,0,0,0.6);
+  animation: slideIn 1s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.93); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+h1 {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff6363, #fbbf24, #38bdf8, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowTitle 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowTitle {
+  from { filter: drop-shadow(0 0 4px #38bdf866); }
+  to   { filter: drop-shadow(0 0 14px #38bdf8aa); }
+}
+
+
+label { color: #cbd5e1; font-size: 14px; }
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  transition: .2s;
+}
+
+input:focus, select:focus {
+  box-shadow: 0 0 12px #38bdf8aa;
+  border-color: #38bdf8;
+}
+
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  transition: .2s;
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+}
+.btnPrimary:hover {
+  background: linear-gradient(135deg, #1e40af, #0ea5e9);
+}
+
+
+.switchText {
+  text-align: center;
+  color: #d1d5db;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.switchText span {
+  color: #38bdf8;
+  cursor: pointer;
+  font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+
+<img class="floater" style="left:10%" src="https://cdn-icons-png.flaticon.com/512/9190/9190451.png">
+<img class="floater" style="left:80%; animation-duration:14s;" src="https://cdn-icons-png.flaticon.com/512/535/535234.png">
+<img class="floater" style="left:45%; animation-duration:10s;" src="https://cdn-icons-png.flaticon.com/512/10613/10613696.png">
+
+
+<div id="authPage">
+
+  
+  <div id="loginCard" class="authCard">
+    <h1>Login</h1>
+
+    <label>Email</label>
+    <input id="loginEmail" type="email" placeholder="you@example.com">
+
+    <label>Password</label>
+    <input id="loginPass" type="password" placeholder="********">
+
+    <button class="btn btnPrimary" onclick="performLogin()">Login</button>
+
+    <div class="switchText">Don’t have an account? <span onclick="showSignup()">Sign Up</span></div>
+  </div>
+
+  <!-- Signup -->
+  <div id="signupCard" class="authCard" style="display:none;">
+    <h1>Sign Up</h1>
+
+    <label>Name</label>
+    <input id="sName" placeholder="Your Name">
+
+    <label>Email</label>
+    <input id="sEmail" type="email" placeholder="you@example.com">
+
+    <label>Password</label>
+    <input id="sPass" type="password" placeholder="********">
+
+    <label>Select Role</label>
+    <select id="sRole">
+      <option value="caller">Caller</option>
+      <option value="guardian">Guardian</option>
+    </select>
+
+    <button class="btn btnPrimary" onclick="performSignup()">Create Account</button>
+
+    <div class="switchText">Already have an account? <span onclick="showLogin()">Login</span></div>
+  </div>
+
+</div>
+
+<script>
+/* ---------- Switch Between Login & Signup ---------- */
+function showSignup(){
+  document.getElementById("loginCard").style.display="none";
+  document.getElementById("signupCard").style.display="block";
+}
+function showLogin(){
+  document.getElementById("signupCard").style.display="none";
+  document.getElementById("loginCard").style.display="block";
+}
+
+
+function performLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+
+  const savedEmail = localStorage.getItem('gc_user_email');
+  const savedPass = localStorage.getItem('gc_user_pass');
+
+  if (!email || !pass) {
+    alert('Please enter both email and password.');
+    return;
+  }
+
+  if (!savedEmail || email !== savedEmail || pass !== savedPass) {
+    alert('Invalid email or password. Please signup first or check your credentials.');
+    return;
+  }
+
+  const savedRole = localStorage.getItem('gc_user_role') || 'caller';
+  localStorage.setItem('userRole', savedRole);
+
+  window.location.href = "abc.html";
+}
+function performSignup() {
+  const name = document.getElementById('sName').value.trim();
+  const email = document.getElementById('sEmail').value.trim();
+  const pass = document.getElementById('sPass').value;
+  const role = document.getElementById('sRole').value;
+
+  if (!name || !email || !pass) {
+    alert('Please fill all fields.');
+    return;
+  }
+
+  localStorage.setItem('gc_user_name', name);
+  localStorage.setItem('gc_user_email', email);
+  localStorage.setItem('gc_user_pass', pass);
+  localStorage.setItem('gc_user_role', role);
+
+  alert('Account created successfully! Please log in.');
+
+  
+  showLogin();
+}
+
+</script>
+
+</body>
+</html>

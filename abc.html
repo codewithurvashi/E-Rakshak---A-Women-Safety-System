@@ -1,0 +1,502 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>GuardianCall — Dynamic Edition</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  height: 100vh;
+
+ 
+  background: radial-gradient(circle at 50% -20%, #1e3a8a, #000814 70%);
+  background-attachment: fixed;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+
+.floater {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  opacity: 0.25;
+  animation: floatUp 12s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+  20% { opacity: 0.3; }
+  100% { transform: translateY(-20vh) scale(1.4); opacity: 0; }
+}
+
+
+.card {
+  width: 430px;
+  padding: 28px;
+  border-radius: 22px;
+
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 0 40px rgba(0,0,0,0.6);
+
+
+  animation: slideIn 1s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.93); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+h1 {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 27px;
+  font-weight: 700;
+
+  background: linear-gradient(90deg, #ff6363, #fbbf24, #38bdf8, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: glowTitle 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowTitle {
+  from { filter: drop-shadow(0 0 4px #38bdf866); }
+  to   { filter: drop-shadow(0 0 14px #38bdf8aa); }
+}
+
+
+label {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 6px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(235, 12, 12, 0.2);
+  background: rgba(255,255,255,0.06);
+  color: #d17171;
+  transition: .2s;
+}
+
+input:focus, select:focus {
+  box-shadow: 0 0 12px #38bdf8aa;
+  border-color: #38bdf8;
+}
+
+
+#helpBtn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #e11d48, #ef4444, #f97316);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+
+  animation: breathe 2.2s infinite ease-in-out;
+}
+
+@keyframes breathe {
+  0%   { transform: scale(1); box-shadow: 0 0 10px #ef4444aa; }
+  50%  { transform: scale(1.05); box-shadow: 0 0 20px #ef4444cc; }
+  100% { transform: scale(1); box-shadow: 0 0 10px #ef4444aa; }
+}
+
+.status {
+  text-align: center;
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+#videos {
+  display: flex;
+  margin-top: 16px;
+  gap: 10px;
+}
+
+
+#localVideo {
+  flex: 1;
+  height: 220px;
+  border-radius: 12px;
+  border: 2px solid #38bdf8;
+
+  animation: pulseCam 2.4s infinite ease-in-out;
+}
+
+@keyframes pulseCam {
+  0%   { filter: brightness(1); }
+  50%  { filter: brightness(1.3); }
+  100% { filter: brightness(1); }
+}
+
+#remoteVideo {
+  width: 130px;
+  height: 110px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.25);
+}
+
+/* --------------------------------------------------
+   SMALL BUTTONS
+---------------------------------------------------*/
+button.small {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 13px;
+}
+
+#endBtn { background:#ef4444; }
+#recordBtn { background:#0284c7; }
+#downloadBtn { background:#22c55e; }
+
+#endBtn:hover { background:#b91c1c; }
+#recordBtn:hover { background:#0369a1; }
+#downloadBtn:hover { background:#15803d; }
+
+
+.typing {
+  overflow: hidden;
+  border-right: 2px solid #38bdf8;
+  white-space: nowrap;
+  animation: typing 3s steps(35), blink .7s infinite step-end alternate;
+}
+
+@keyframes typing   { from{width: 0;} to {width: 100%;} }
+@keyframes blink     { 50% { border-color: transparent; } }
+
+</style>
+</head>
+
+<body>
+
+<img class="floater" style="left:10%" src="https://cdn-icons-png.flaticon.com/512/9190/9190451.png">
+<img class="floater" style="left:80%; animation-duration:14s;" src="https://cdn-icons-png.flaticon.com/512/535/535234.png">
+<img class="floater" style="left:45%; animation-duration:10s;" src="https://cdn-icons-png.flaticon.com/512/10613/10613696.png">
+
+<div class="card">
+
+  <h1>E-Rakshak</h1>
+
+  <div id="idleUI">
+    <label>Room ID:
+      <input id="roomId" value="room123" />
+    </label>
+
+    <label style="display:block;margin-top:10px">Role:
+      <select id="role">
+        <option value="caller">Caller (HELP)</option>
+        <option value="guardian">Guardian</option>
+      </select>
+    </label>
+
+    <button id="helpBtn">HELP ME</button>
+
+    <div class="status typing" id="idleNote">
+      Waiting to start… Caller presses HELP or Guardian joins room.
+    </div>
+  </div>
+
+
+  
+  <div id="callUI" style="display:none">
+
+    <div id="videos">
+      <video id="localVideo" autoplay playsinline></video>
+      
+    </div>
+
+    <div class="row" style="margin-top:8px">
+      <div id="loc" style="
+        font-size:13px;
+        padding:10px;
+        background:rgba(255,255,255,0.07);
+        border-radius:10px;
+        color:#cbd5e1;
+      ">
+        Location: fetching…
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+      <div id="timer" style="color:white; font-size:14px;">Call: 0s</div>
+      <button class="small" id="endBtn">End & Summary</button>
+      <button class="small" id="recordBtn">10s Record</button>
+      <button class="small" id="downloadBtn" style="display:none;">Download Clip</button>
+    </div>
+
+    <div class="status" id="status">Status: connecting...</div>
+  </div>
+</div>
+
+
+<script>
+const SIGNALING_SERVER = "ws://localhost:8080";
+
+let ws;
+let pc;
+let localStream;
+let role = "caller";
+let roomId = "room123";
+let callStart = 0;
+let timerInt = null;
+
+let recorder, recordedChunks = [], recordedBlob = null;
+
+
+const roomIdEl = document.getElementById("roomId");
+const roleEl = document.getElementById("role");
+const idleUI = document.getElementById("idleUI");
+const callUI = document.getElementById("callUI");
+const helpBtn = document.getElementById("helpBtn");
+const endBtn = document.getElementById("endBtn");
+const recordBtn = document.getElementById("recordBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const localVideo = document.getElementById("localVideo");
+const remoteVideo = document.getElementById("remoteVideo");
+const statusEl = document.getElementById("status");
+const locEl = document.getElementById("loc");
+const timerEl = document.getElementById("timer");
+
+function setStatus(t){
+  statusEl.textContent = "Status: " + t;
+}
+
+function switchToCallUI(){
+  idleUI.style.display = "none";
+  callUI.style.display = "block";
+}
+
+function switchToIdle(){
+  idleUI.style.display = "block";
+  callUI.style.display = "none";
+}
+
+
+function connectSignaling(){
+  ws = new WebSocket(SIGNALING_SERVER);
+
+  ws.onopen = () => {
+    ws.send(JSON.stringify({
+      action:"join",
+      roomId,
+      role
+    }));
+  };
+
+  ws.onmessage = (ev) => {
+    const msg = JSON.parse(ev.data);
+
+    if(msg.type === "signal"){
+      handleSignal(msg.data);
+    }
+  };
+}
+
+async function startLocalMedia(){
+  localStream = await navigator.mediaDevices.getUserMedia({
+    video:true,
+    audio:true
+  });
+  localVideo.srcObject = localStream;
+}
+
+function createPeerConnection(){
+  pc = new RTCPeerConnection({
+    iceServers: [{urls:"stun:stun.l.google.com:19302"}]
+  });
+
+  localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+
+  pc.ontrack = (ev)=>{
+    if(remoteVideo.srcObject !== ev.streams[0]){
+      remoteVideo.srcObject = ev.streams[0];
+    }
+  };
+
+  pc.onicecandidate = (e)=>{
+    if(e.candidate){
+      ws.send(JSON.stringify({
+        action:"signal",
+        roomId,
+        payload:{
+          targetRole: role === "caller" ? "guardian" : "caller",
+          data:{ type:"ice", candidate:e.candidate }
+        }
+      }));
+    }
+  };
+
+  pc.onconnectionstatechange = ()=>{
+    setStatus(pc.connectionState);
+    if(pc.connectionState === "connected") startTimer();
+  };
+}
+
+/* caller */
+async function callerFlow(){
+  await startLocalMedia();
+  createPeerConnection();
+
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+
+  ws.send(JSON.stringify({
+    action:"signal",
+    roomId,
+    payload:{
+      targetRole:"guardian",
+      data:{ type:"offer", sdp:offer.sdp }
+    }
+  }));
+}
+
+
+async function guardianFlow(){
+  await startLocalMedia();
+  createPeerConnection();
+}
+
+
+async function handleSignal(payload){
+  const { data } = payload;
+
+  if(data.type === "offer" && role === "guardian"){
+    await pc.setRemoteDescription({type:"offer", sdp:data.sdp});
+
+    const ans = await pc.createAnswer();
+    await pc.setLocalDescription(ans);
+
+    ws.send(JSON.stringify({
+      action:"signal",
+      roomId,
+      payload:{
+        targetRole:"caller",
+        data:{ type:"answer", sdp:ans.sdp }
+      }
+    }));
+  }
+
+  else if(data.type === "answer" && role === "caller"){
+    await pc.setRemoteDescription({ type:"answer", sdp:data.sdp });
+  }
+
+  else if(data.type === "ice"){
+    if(data.candidate){
+      try { await pc.addIceCandidate(data.candidate); }
+      catch(e){}
+    }
+  }
+}
+
+function startTimer(){
+  callStart = Date.now();
+  timerInt = setInterval(()=>{
+    const s = Math.floor((Date.now()-callStart)/1000);
+    timerEl.textContent = "Call: " + s + "s";
+  },500);
+}
+function stopTimer(){ clearInterval(timerInt); }
+
+let lastPos=null;
+navigator.geolocation?.getCurrentPosition(
+  p=>{
+    lastPos=p.coords;
+    locEl.textContent="Location: "+p.coords.latitude+", "+p.coords.longitude;
+  },
+  ()=>{ locEl.textContent="Location: unavailable"; }
+);
+
+
+function startRecording10s(){
+  recordedChunks=[];
+  recorder = new MediaRecorder(localStream);
+
+  recorder.ondataavailable = e => recordedChunks.push(e.data);
+  recorder.onstop = ()=>{
+    recordedBlob = new Blob(recordedChunks,{type:"video/webm"});
+    downloadBtn.style.display="inline-block";
+  };
+
+  recorder.start();
+  setTimeout(()=>recorder.stop(),10000);
+}
+
+
+function downloadClip(){
+  const url = URL.createObjectURL(recordedBlob);
+  const a = document.createElement("a");
+  a.href=url; a.download="clip.webm"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+
+function endAndSendSummary(){
+  stopTimer();
+  pc?.close();
+  localStream?.getTracks().forEach(t=>t.stop());
+
+  switchToIdle();
+  const d = Math.floor((Date.now()-callStart)/1000);
+
+  const lat = lastPos?.latitude || "unknown";
+  const lng = lastPos?.longitude || "unknown";
+
+  const txt =
+    `EMERGENCY ALERT!\n`+
+    `Location: https://maps.google.com/?q=${lat},${lng}\n`+
+    `Call duration: ${d}s`;
+
+  window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`,"_blank");
+}
+
+
+helpBtn.onclick = ()=>{
+  role = roleEl.value;
+  roomId = roomIdEl.value;
+
+  connectSignaling();
+
+  setTimeout(async ()=>{
+    switchToCallUI();
+    if(role==="caller") await callerFlow();
+    else await guardianFlow();
+
+    setStatus("Waiting for peer…");
+  },300);
+};
+
+recordBtn.onclick = startRecording10s;
+downloadBtn.onclick = downloadClip;
+endBtn.onclick = endAndSendSummary;
+
+</script>
+</body>
+</html>
